@@ -1,0 +1,630 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Advanced English Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of lecture notes; each unit holds topic cards (labelled fields) and scrollable vocabulary tables */
+:root {
+  --bg: #F3F6F9;
+  --surface: #FFFFFF;
+  --fg: #16202C;
+  --muted: #566376;
+  --line: #D9E0E8;
+  --accent: #0B6E6E;
+  --accent-soft: #DDF1EF;
+  --mark: #FFE9A3;
+  --good: #0F6B50;
+  --good-soft: #DDF3EA;
+  --bad: #A8321F;
+  --bad-soft: #FBE4DF;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E151E;
+    --surface: #162030;
+    --fg: #E5ECF4;
+    --muted: #9AA8BA;
+    --line: #2A3748;
+    --accent: #5CCFC6;
+    --accent-soft: #123A3A;
+    --mark: #5B4A12;
+    --good: #66D9B2;
+    --good-soft: #13382C;
+    --bad: #FF9B8B;
+    --bad-soft: #442019;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E151E;
+  --surface: #162030;
+  --fg: #E5ECF4;
+  --muted: #9AA8BA;
+  --line: #2A3748;
+  --accent: #5CCFC6;
+  --accent-soft: #123A3A;
+  --mark: #5B4A12;
+  --good: #66D9B2;
+  --good-soft: #13382C;
+  --bad: #FF9B8B;
+  --bad-soft: #442019;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 32px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-family: var(--font-mono); }
+h4 { font-size: 1.3rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+em, .ex { font-style: italic; }
+mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 3px; }
+strong { font-weight: 600; }
+
+header { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.info > div { padding: 14px 18px; min-width: 0; border-right: 1px solid var(--line); }
+.info > div:last-child { border-right: 0; }
+.info dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { text-decoration: none; color: var(--fg); font-size: 0.92rem; font-weight: 500; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+nav a:hover { border-color: var(--accent); color: var(--accent); }
+.key { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.93rem; }
+.key p { max-width: none; }
+
+.unit { display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 16px; }
+.unit-head { display: flex; flex-direction: column; gap: 8px; padding-bottom: 18px; border-bottom: 2px solid var(--fg); }
+.unit-head ul { list-style: none; padding: 0; color: var(--muted); gap: 2px; }
+.unit-head li strong { color: var(--fg); }
+.part { display: flex; flex-direction: column; gap: 16px; }
+
+.topic { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 6px; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 0; border-top: 1px solid var(--line); margin-top: 18px; }
+.topic h4 + .field { margin-top: 18px; }
+.field > * { min-width: 0; }
+@media (min-width: 760px) { .field { grid-template-columns: 170px minmax(0, 1fr); gap: 24px; } }
+.label { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.body { display: flex; flex-direction: column; gap: 12px; }
+.formula { font-family: var(--font-mono); font-size: 0.86rem; background: var(--accent-soft); color: var(--accent); padding: 2px 7px; border-radius: 5px; display: inline-block; overflow-wrap: anywhere; }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; font-size: 0.94rem; display: flex; flex-direction: column; gap: 6px; }
+.callout p { max-width: none; }
+.sub { font-weight: 600; margin-bottom: -4px; }
+.pair { display: flex; flex-direction: column; gap: 6px; }
+.pair div { display: flex; gap: 10px; align-items: baseline; }
+.tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; flex: none; }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.strike { text-decoration: line-through; text-decoration-color: var(--bad); }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.93rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--bg); white-space: nowrap; }
+td:first-child { font-weight: 600; }
+.vocab table { min-width: 1020px; }
+.vocab td:first-child { white-space: nowrap; }
+.vocab td:nth-child(4), .vocab td:nth-child(5) { min-width: 130px; }
+.vocab td:nth-child(6), .vocab td:nth-child(7) { min-width: 210px; }
+.vocab td:nth-child(2), .vocab td:nth-child(3) { color: var(--muted); }
+.vocab-block { display: flex; flex-direction: column; gap: 12px; }
+@media (prefers-reduced-motion: no-preference) { nav a { transition: border-color 0.15s, color 0.15s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Advanced English for XII Male</span>
+    <h1>Advanced English Notes</h1>
+    <p class="lead">Grammar and vocabulary for Units 5, 6 and 7.</p>
+    <dl class="info">
+      <div><dt>Name</dt><dd>Wan Rezky Arjuna Chandra</dd></div>
+      <div><dt>Class</dt><dd>XII 2 Male</dd></div>
+      <div><dt>Subject</dt><dd>Advanced English for XII Male</dd></div>
+    </dl>
+    <nav aria-label="Units">
+      <a href="#unit-5">Unit 5</a>
+      <a href="#unit-6">Unit 6</a>
+      <a href="#unit-7">Unit 7</a>
+    </nav>
+    <div class="key">
+      <p><strong>How to read the vocabulary tables.</strong> <em>Type</em> is the word class (noun, verb, adjective). <em>Verb class</em> shows whether a verb is transitive (takes an object) or intransitive (no object), and regular or irregular. A dash (—) means the word is not a verb, or that it has no common antonym.</p>
+    </div>
+  </header>
+
+  <!-- ===================== UNIT 5 ===================== -->
+  <section class="unit" id="unit-5">
+    <div class="unit-head">
+      <span class="eyebrow">Unit 5</span>
+      <h2>Relative Clauses, Obligation and Employment</h2>
+      <ul>
+        <li><strong>Grammar:</strong> Relative Clauses · Obligation, Necessity, and Permission</li>
+        <li><strong>Vocabulary:</strong> Crime and Justice · Employment</li>
+      </ul>
+    </div>
+
+    <div class="part">
+      <h3>Grammar</h3>
+
+      <article class="topic">
+        <h4>Relative Clauses</h4>
+        <div class="field"><div class="label">Description</div><div class="body">
+          <p>A relative clause is a dependent clause that gives more information about a noun that comes before it. It begins with a relative pronoun (<em>who, whom, whose, which, that</em>) or a relative adverb (<em>where, when, why</em>).</p>
+        </div></div>
+        <div class="field"><div class="label">Usage and function</div><div class="body">
+          <p><strong>Speaking.</strong> We use relative clauses to identify and describe people, things and places without starting a new sentence. In conversation we often use <em>that</em> instead of <em>who</em> or <em>which</em>, and we leave out the pronoun when it is the object: <em>The book I bought was cheap.</em></p>
+          <p><strong>Writing.</strong> Relative clauses join short sentences into one, add precise detail and avoid repetition. Non-defining clauses, <em>whom</em>, and preposition + <em>whom/which</em> (<em>to whom, in which</em>) are typical of formal writing.</p>
+        </div></div>
+        <div class="field"><div class="label">Types</div><div class="body">
+          <ul>
+            <li><strong>Defining relative clause.</strong> Gives essential information that identifies the noun. No commas. <em>That</em> is possible, and the pronoun can be left out when it is the object.</li>
+            <li><strong>Non-defining relative clause.</strong> Adds extra information that is not needed to identify the noun. It is separated by commas. <em>That</em> cannot be used and the pronoun cannot be left out.</li>
+            <li><strong>Sentence relative clause.</strong> <em>Which</em> refers to the whole idea of the main clause, not to one noun.</li>
+          </ul>
+        </div></div>
+        <div class="field"><div class="label">Forms</div><div class="body">
+          <p><span class="formula">Defining: noun + relative word + clause</span></p>
+          <p><span class="formula">Non-defining: noun, + relative word + clause,</span></p>
+          <div class="scroll"><table>
+            <thead><tr><th>Relative word</th><th>Refers to</th><th>Function</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>who</td><td>people</td><td>subject, or object in informal English</td><td>The girl <mark>who</mark> lives next door is a doctor.</td></tr>
+              <tr><td>whom</td><td>people</td><td>object (formal)</td><td>The candidate <mark>whom</mark> we interviewed was excellent.</td></tr>
+              <tr><td>whose</td><td>people, things</td><td>possession</td><td>I know a girl <mark>whose</mark> brother is a pilot.</td></tr>
+              <tr><td>which</td><td>things, animals</td><td>subject or object</td><td>The car <mark>which</mark> hit the fence was red.</td></tr>
+              <tr><td>that</td><td>people, things</td><td>subject or object, defining clauses only</td><td>The film <mark>that</mark> we watched was long.</td></tr>
+              <tr><td>where</td><td>places</td><td>place</td><td>The café <mark>where</mark> we met has closed.</td></tr>
+              <tr><td>when</td><td>times</td><td>time</td><td>2019 was the year <mark>when</mark> I moved here.</td></tr>
+              <tr><td>why</td><td>reasons</td><td>reason (after <em>the reason</em>)</td><td>That is the reason <mark>why</mark> I called.</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+        <div class="field"><div class="label">Examples</div><div class="body">
+          <ul class="ex">
+            <li><strong>Defining:</strong> The student <mark>who won the debate</mark> is in my class.</li>
+            <li><strong>Defining, pronoun left out:</strong> The laptop (<mark>that</mark>) I borrowed belongs to my cousin.</li>
+            <li><strong>Non-defining:</strong> My English teacher, <mark>who has taught here for ten years</mark>, is retiring.</li>
+            <li><strong>Non-defining:</strong> Jakarta, <mark>which is the capital of Indonesia</mark>, is very crowded.</li>
+            <li><strong>Whose:</strong> The man <mark>whose wallet was stolen</mark> reported it to the police.</li>
+            <li><strong>Preposition (formal):</strong> The person <mark>to whom I spoke</mark> was very helpful.</li>
+            <li><strong>Preposition (informal):</strong> The person (who) I spoke <mark>to</mark> was very helpful.</li>
+            <li><strong>Sentence relative:</strong> He passed the exam, <mark>which surprised everyone</mark>.</li>
+          </ul>
+        </div></div>
+      </article>
+
+      <article class="topic">
+        <h4>Obligation, Necessity, and Permission</h4>
+        <div class="field"><div class="label">Description</div><div class="body">
+          <p>Modal verbs and similar expressions show what is required, what is needed, what is allowed and what is forbidden. They describe rules, duties, advice and permission.</p>
+        </div></div>
+        <div class="field"><div class="label">Usage and function</div><div class="body">
+          <p><strong>Speaking.</strong> We use these forms to set rules, give advice, and ask for or give permission politely: <em>Could I borrow your pen? You don't have to wait for me.</em></p>
+          <p><strong>Writing.</strong> Rules, notices, policies and contracts use more formal expressions: <em>Candidates must bring identification. Passengers are not permitted to leave the platform.</em></p>
+        </div></div>
+        <div class="field"><div class="label">Types</div><div class="body">
+          <ul>
+            <li><strong>Obligation:</strong> something you are required to do (strong) or advised to do (weak).</li>
+            <li><strong>Necessity:</strong> something you need to do, or do not need to do.</li>
+            <li><strong>Prohibition:</strong> something you are not allowed to do.</li>
+            <li><strong>Permission:</strong> something you are allowed to do.</li>
+          </ul>
+        </div></div>
+        <div class="field"><div class="label">Forms</div><div class="body">
+          <div class="scroll"><table>
+            <thead><tr><th>Meaning</th><th>Expressions</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Strong obligation</td><td><span class="formula">must · have to · need to · be required to · be obliged to</span></td><td>Students <mark>must</mark> wear a uniform. You <mark>have to</mark> show your ID at the gate.</td></tr>
+              <tr><td>Weak obligation, advice</td><td><span class="formula">should · ought to · had better</span></td><td>You <mark>should</mark> see a doctor.</td></tr>
+              <tr><td>No necessity</td><td><span class="formula">don't have to · don't need to · needn't</span></td><td>You <mark>don't have to</mark> come early. You <mark>needn't</mark> bring a pen.</td></tr>
+              <tr><td>Prohibition</td><td><span class="formula">mustn't · can't · be not allowed to · be forbidden to · be prohibited from</span></td><td>You <mark>mustn't</mark> use your phone in the exam. Smoking is <mark>prohibited</mark> in this building.</td></tr>
+              <tr><td>Permission</td><td><span class="formula">can · may · could · be allowed to · be permitted to</span></td><td><mark>May</mark> I leave the room? Visitors are <mark>permitted to</mark> take photographs.</td></tr>
+              <tr><td>Past forms</td><td><span class="formula">had to · was/were allowed to · could · needn't have + V3 · didn't need to</span></td><td>We <mark>had to</mark> wear masks last year. You <mark>needn't have waited</mark>. (You waited, but it was not necessary.)</td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout">
+            <p><strong><em>Must</em> and <em>have to</em>.</strong> <em>Must</em> often comes from the speaker's own feeling (<em>I must call my mother</em>). <em>Have to</em> usually comes from an outside rule (<em>I have to wear a uniform</em>). <em>Must</em> has no past form, so use <em>had to</em>.</p>
+            <p><strong><em>Mustn't</em> and <em>don't have to</em>.</strong> <em>Mustn't</em> means it is forbidden. <em>Don't have to</em> means it is not necessary.</p>
+            <p><strong><em>Can</em> and <em>may</em>.</strong> <em>May</em> is more formal than <em>can</em> when asking for or giving permission.</p>
+          </div>
+        </div></div>
+        <div class="field"><div class="label">Examples</div><div class="body">
+          <ul class="ex">
+            <li>All employees <mark>are required to</mark> attend the safety briefing.</li>
+            <li>You <mark>must</mark> hand in the report by Friday.</li>
+            <li>You <mark>mustn't</mark> park in front of the entrance.</li>
+            <li>We <mark>don't have to</mark> wear a tie on Fridays.</li>
+            <li>Students <mark>are allowed to</mark> use dictionaries during the test.</li>
+            <li><mark>Could</mark> I ask a question, please?</li>
+            <li>When I was young, I <mark>wasn't allowed to</mark> stay out after nine.</li>
+          </ul>
+        </div></div>
+      </article>
+    </div>
+
+    <div class="part">
+      <h3>Vocabulary</h3>
+
+      <div class="vocab-block">
+        <h4>Crime and Justice</h4>
+        <div class="scroll vocab"><table>
+          <thead><tr><th>Word</th><th>Type</th><th>Verb class</th><th>Synonym</th><th>Antonym</th><th>Meaning</th><th>Example sentence</th></tr></thead>
+          <tbody>
+            <tr><td>arrest</td><td>verb</td><td>transitive · regular</td><td>detain, apprehend</td><td>release, free</td><td>To take a person into custody because they are suspected of a crime.</td><td class="ex">The police arrested two men outside the bank.</td></tr>
+            <tr><td>convict</td><td>verb</td><td>transitive · regular</td><td>find guilty, condemn</td><td>acquit, clear</td><td>To declare officially in court that someone is guilty of a crime.</td><td class="ex">The jury convicted him of fraud.</td></tr>
+            <tr><td>acquit</td><td>verb</td><td>transitive · regular</td><td>clear, exonerate</td><td>convict, condemn</td><td>To declare officially that someone is not guilty.</td><td class="ex">The court acquitted her because there was no evidence.</td></tr>
+            <tr><td>testify</td><td>verb</td><td>intransitive · regular</td><td>give evidence, bear witness</td><td>conceal, withhold</td><td>To state in court, usually under oath, what you know or saw.</td><td class="ex">Three witnesses testified against the defendant.</td></tr>
+            <tr><td>prosecute</td><td>verb</td><td>transitive · regular</td><td>charge, take to court</td><td>defend</td><td>To take legal action against someone accused of a crime.</td><td class="ex">The state prosecuted the company for tax fraud.</td></tr>
+            <tr><td>sentence</td><td>noun, verb</td><td>transitive · regular (as a verb)</td><td>punishment, penalty; condemn</td><td>pardon, acquittal</td><td>A punishment given by a court; to give someone a punishment.</td><td class="ex">The judge sentenced him to five years in prison.</td></tr>
+            <tr><td>evidence</td><td>noun</td><td>—</td><td>proof, testimony</td><td>—</td><td>Facts or signs that show something is true or has happened.</td><td class="ex">There was no evidence that he had been at the scene.</td></tr>
+            <tr><td>verdict</td><td>noun</td><td>—</td><td>ruling, judgement</td><td>—</td><td>The decision of a jury or judge about whether a person is guilty.</td><td class="ex">The jury reached a unanimous verdict.</td></tr>
+            <tr><td>guilty</td><td>adjective</td><td>—</td><td>culpable, at fault</td><td>innocent, blameless</td><td>Having committed a crime or done something wrong.</td><td class="ex">The jury found her guilty of theft.</td></tr>
+            <tr><td>illegal</td><td>adjective</td><td>—</td><td>unlawful, illicit</td><td>legal, lawful</td><td>Against the law.</td><td class="ex">It is illegal to drive without a licence.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="vocab-block">
+        <h4>Employment</h4>
+        <div class="scroll vocab"><table>
+          <thead><tr><th>Word</th><th>Type</th><th>Verb class</th><th>Synonym</th><th>Antonym</th><th>Meaning</th><th>Example sentence</th></tr></thead>
+          <tbody>
+            <tr><td>hire</td><td>verb</td><td>transitive · regular</td><td>employ, recruit</td><td>fire, dismiss</td><td>To give someone a job and pay them.</td><td class="ex">The company hired twenty new engineers this year.</td></tr>
+            <tr><td>resign</td><td>verb</td><td>intransitive · regular</td><td>quit, step down</td><td>stay on</td><td>To leave your job by your own choice.</td><td class="ex">He resigned to start his own business.</td></tr>
+            <tr><td>dismiss</td><td>verb</td><td>transitive · regular</td><td>fire, sack</td><td>hire, employ</td><td>To make someone leave their job.</td><td class="ex">She was dismissed for being late repeatedly.</td></tr>
+            <tr><td>promote</td><td>verb</td><td>transitive · regular</td><td>advance, upgrade</td><td>demote</td><td>To give someone a higher position at work.</td><td class="ex">He was promoted to sales manager.</td></tr>
+            <tr><td>apply</td><td>verb</td><td>intransitive · regular (apply for)</td><td>put in for, submit an application</td><td>withdraw</td><td>To ask formally for a job, a course or permission.</td><td class="ex">She applied for a job at a bank.</td></tr>
+            <tr><td>retire</td><td>verb</td><td>intransitive · regular</td><td>stop working, step down</td><td>start working</td><td>To stop working, usually because of age.</td><td class="ex">My uncle retires at the end of this year.</td></tr>
+            <tr><td>salary</td><td>noun</td><td>—</td><td>pay, wages</td><td>—</td><td>A fixed amount of money paid to an employee, usually every month.</td><td class="ex">Her salary is paid on the 25th of each month.</td></tr>
+            <tr><td>colleague</td><td>noun</td><td>—</td><td>co-worker, associate</td><td>—</td><td>A person you work with.</td><td class="ex">My colleagues organised a farewell party.</td></tr>
+            <tr><td>permanent</td><td>adjective</td><td>—</td><td>long-term, lasting</td><td>temporary, short-term</td><td>Lasting, or intended to last, for a long time (for example a job).</td><td class="ex">He finally got a permanent contract.</td></tr>
+            <tr><td>unemployed</td><td>adjective</td><td>—</td><td>jobless, out of work</td><td>employed, working</td><td>Without a job.</td><td class="ex">Many graduates are unemployed for several months.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== UNIT 6 ===================== -->
+  <section class="unit" id="unit-6">
+    <div class="unit-head">
+      <span class="eyebrow">Unit 6</span>
+      <h2>Simple and Continuous Verbs, Participle Clauses</h2>
+      <ul>
+        <li><strong>Grammar:</strong> Simple and Continuous Verbs · Participle Clauses</li>
+        <li><strong>Vocabulary:</strong> Adjectives: Describing Images · Emotions</li>
+      </ul>
+    </div>
+
+    <div class="part">
+      <h3>Grammar</h3>
+
+      <article class="topic">
+        <h4>Simple and Continuous Verbs</h4>
+        <div class="field"><div class="label">Description</div><div class="body">
+          <p>Simple verb forms describe facts, habits, states and completed actions. Continuous (progressive) forms describe actions that are in progress, temporary or unfinished at a certain time. Verbs are also divided into dynamic verbs (actions) and stative verbs (states). Stative verbs are normally not used in continuous forms.</p>
+        </div></div>
+        <div class="field"><div class="label">Usage and function</div><div class="body">
+          <p><strong>Speaking.</strong> Simple forms give routines and facts: <em>I live in Pekanbaru.</em> Continuous forms describe what is happening now or around now, temporary situations, and annoying habits with <em>always</em>: <em>He is always losing his keys.</em></p>
+          <p><strong>Writing.</strong> Simple forms state facts, definitions and the main events of a story. The past continuous gives background or an action that was interrupted: <em>While she was walking home, it began to rain.</em> The present perfect continuous stresses how long something has continued.</p>
+        </div></div>
+        <div class="field"><div class="label">Types</div><div class="body">
+          <ul>
+            <li><strong>Simple aspect:</strong> present simple, past simple, future simple, present perfect simple, past perfect simple.</li>
+            <li><strong>Continuous aspect:</strong> present, past, future, present perfect and past perfect continuous.</li>
+            <li><strong>Dynamic verbs:</strong> describe actions and can be used in both forms (<em>run, write, build, eat</em>).</li>
+            <li><strong>Stative verbs:</strong> describe states and are usually used in simple forms only (<em>know, believe, love, own, belong, seem</em>).</li>
+            <li><strong>Verbs with both meanings:</strong> the meaning changes with the form (<em>think, have, see, taste, be</em>).</li>
+          </ul>
+        </div></div>
+        <div class="field"><div class="label">Forms</div><div class="body">
+          <div class="scroll"><table>
+            <thead><tr><th>Tense</th><th>Simple</th><th>Continuous</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Present</td><td><span class="formula">V1 / V-s</span></td><td><span class="formula">am/is/are + V-ing</span></td><td>She <mark>works</mark> here. She <mark>is working</mark> today.</td></tr>
+              <tr><td>Past</td><td><span class="formula">V2</span></td><td><span class="formula">was/were + V-ing</span></td><td>He <mark>cooked</mark> dinner. He <mark>was cooking</mark> when I arrived.</td></tr>
+              <tr><td>Future</td><td><span class="formula">will + V1</span></td><td><span class="formula">will be + V-ing</span></td><td>I <mark>will call</mark> you. I <mark>will be working</mark> at eight.</td></tr>
+              <tr><td>Present perfect</td><td><span class="formula">have/has + V3</span></td><td><span class="formula">have/has been + V-ing</span></td><td>I <mark>have read</mark> the book. I <mark>have been reading</mark> all day.</td></tr>
+              <tr><td>Past perfect</td><td><span class="formula">had + V3</span></td><td><span class="formula">had been + V-ing</span></td><td>She <mark>had left</mark>. She <mark>had been waiting</mark> for an hour.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sub">Common stative verbs</p>
+          <div class="scroll"><table>
+            <thead><tr><th>Group</th><th>Verbs</th></tr></thead>
+            <tbody>
+              <tr><td>Thinking and opinion</td><td>know, believe, understand, doubt, remember, suppose</td></tr>
+              <tr><td>Feelings and wants</td><td>love, hate, like, prefer, want, need</td></tr>
+              <tr><td>Senses and appearance</td><td>see, hear, smell, taste, sound, seem, appear</td></tr>
+              <tr><td>Possession and existence</td><td>have, own, belong, contain, exist, cost</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sub">Verbs that change meaning</p>
+          <div class="scroll"><table>
+            <thead><tr><th>Verb</th><th>Stative (simple form)</th><th>Dynamic (continuous form)</th></tr></thead>
+            <tbody>
+              <tr><td>think</td><td>I <mark>think</mark> English is useful. (opinion)</td><td>I <mark>am thinking</mark> about my future. (considering)</td></tr>
+              <tr><td>have</td><td>She <mark>has</mark> two brothers. (possession)</td><td>She <mark>is having</mark> breakfast. (eating)</td></tr>
+              <tr><td>see</td><td>I <mark>see</mark> what you mean. (understand)</td><td>He <mark>is seeing</mark> a doctor. (visiting)</td></tr>
+              <tr><td>taste</td><td>The soup <mark>tastes</mark> salty. (has a flavour)</td><td>The chef <mark>is tasting</mark> the soup. (testing it)</td></tr>
+              <tr><td>be</td><td>He <mark>is</mark> rude. (his character)</td><td>He <mark>is being</mark> rude today. (temporary behaviour)</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+        <div class="field"><div class="label">Examples</div><div class="body">
+          <ul class="ex">
+            <li>Water <mark>boils</mark> at 100 degrees Celsius. (fact)</li>
+            <li>I <mark>am studying</mark> for my final exam this month. (temporary)</li>
+            <li>At nine o'clock last night, we <mark>were watching</mark> a film. (action in progress)</li>
+            <li>She <mark>was reading</mark> when the phone <mark>rang</mark>. (interrupted action)</li>
+            <li>They <mark>have been living</mark> here since 2018. (duration)</li>
+            <li>I <mark>know</mark> the answer. (not <span class="strike">I am knowing</span>)</li>
+          </ul>
+        </div></div>
+      </article>
+
+      <article class="topic">
+        <h4>Participle Clauses</h4>
+        <div class="field"><div class="label">Description</div><div class="body">
+          <p>A participle clause is a shortened clause that begins with a present participle (V-ing), a past participle (V3) or a perfect participle (<em>having</em> + V3). It replaces a longer clause when both clauses have the same subject.</p>
+        </div></div>
+        <div class="field"><div class="label">Usage and function</div><div class="body">
+          <p><strong>Speaking.</strong> Participle clauses are mostly used with V-ing when telling a story, and in short descriptions such as <em>the man standing over there</em>. Otherwise they sound formal.</p>
+          <p><strong>Writing.</strong> They make writing shorter and more varied. They show time, reason, result and condition: <em>Feeling tired, she went to bed early.</em> (= Because she felt tired, she went to bed early.)</p>
+          <div class="callout">
+            <p><strong>Subject rule.</strong> The subject of the participle clause is the same as the subject of the main clause. If it is not, the participle is "dangling" and the sentence is wrong.</p>
+            <div class="pair">
+              <div><span class="tag bad">Wrong</span><span class="strike">Walking down the street, a car hit him.</span></div>
+              <div><span class="tag good">Right</span><span>Walking down the street, he was hit by a car.</span></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="field"><div class="label">Types</div><div class="body">
+          <ul>
+            <li><strong>Present participle (V-ing):</strong> active meaning; shows actions at the same time, one after another, or a reason or result.</li>
+            <li><strong>Past participle (V3):</strong> passive meaning.</li>
+            <li><strong>Perfect participle (having + V3):</strong> shows an action that finished before the main action.</li>
+            <li><strong>Negative participle:</strong> <em>not</em> is placed before the participle.</li>
+            <li><strong>Participle clause with a conjunction:</strong> <em>while, after, before, when, since, although</em> make the relationship clearer.</li>
+            <li><strong>Reduced relative clause:</strong> a participle phrase after a noun replaces <em>who/which + verb</em>.</li>
+          </ul>
+        </div></div>
+        <div class="field"><div class="label">Forms</div><div class="body">
+          <div class="scroll"><table>
+            <thead><tr><th>Type</th><th>Form</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Present participle</td><td><span class="formula">V-ing</span></td><td>active, same time or reason</td><td><mark>Walking</mark> to school, I met my teacher.</td></tr>
+              <tr><td>Past participle</td><td><span class="formula">V3</span></td><td>passive</td><td><mark>Written</mark> in 1990, the book is still popular.</td></tr>
+              <tr><td>Perfect participle</td><td><span class="formula">having + V3</span></td><td>completed before the main action</td><td><mark>Having finished</mark> the exam, he left early.</td></tr>
+              <tr><td>Perfect passive</td><td><span class="formula">having been + V3</span></td><td>passive, completed earlier</td><td><mark>Having been warned</mark>, they left at once.</td></tr>
+              <tr><td>Negative</td><td><span class="formula">not + participle</span></td><td>negative reason</td><td><mark>Not knowing</mark> the answer, she stayed quiet.</td></tr>
+              <tr><td>With a conjunction</td><td><span class="formula">while/after/before + V-ing</span></td><td>clear time or contrast</td><td><mark>While waiting</mark> for the bus, I read a book.</td></tr>
+              <tr><td>Reduced relative clause</td><td><span class="formula">noun + V-ing / V3</span></td><td>replaces who/which + verb</td><td>The girl <mark>standing</mark> there is my sister. The photo <mark>taken</mark> yesterday is blurry.</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+        <div class="field"><div class="label">Examples</div><div class="body">
+          <ul class="ex">
+            <li><strong>Time:</strong> <mark>Opening the door</mark>, she saw a stranger. (= When she opened the door, ...)</li>
+            <li><strong>Reason:</strong> <mark>Not wanting to be late</mark>, he took a taxi. (= Because he did not want to be late, ...)</li>
+            <li><strong>Result:</strong> The storm hit the coast, <mark>causing floods in several towns</mark>.</li>
+            <li><strong>Passive:</strong> <mark>Shocked by the news</mark>, she sat down.</li>
+            <li><strong>Condition:</strong> <mark>Seen from space</mark>, the Earth looks blue. (= When it is seen from space, ...)</li>
+            <li><strong>Earlier action:</strong> <mark>Having lived abroad for years</mark>, he speaks three languages.</li>
+          </ul>
+        </div></div>
+      </article>
+    </div>
+
+    <div class="part">
+      <h3>Vocabulary</h3>
+
+      <div class="vocab-block">
+        <h4>Adjectives: Describing Images</h4>
+        <div class="scroll vocab"><table>
+          <thead><tr><th>Word</th><th>Type</th><th>Verb class</th><th>Synonym</th><th>Antonym</th><th>Meaning</th><th>Example sentence</th></tr></thead>
+          <tbody>
+            <tr><td>vivid</td><td>adjective</td><td>—</td><td>bright, intense</td><td>dull, faded</td><td>Very bright and clear in colour or detail.</td><td class="ex">The poster uses vivid reds and yellows.</td></tr>
+            <tr><td>blurry</td><td>adjective</td><td>—</td><td>fuzzy, hazy</td><td>sharp, clear</td><td>Not clear in outline, so it is difficult to see.</td><td class="ex">The photo is too blurry to read the sign.</td></tr>
+            <tr><td>faded</td><td>adjective</td><td>—</td><td>washed out, pale</td><td>vivid, bright</td><td>Having lost its original colour or brightness.</td><td class="ex">The faded photograph showed my grandparents.</td></tr>
+            <tr><td>striking</td><td>adjective</td><td>—</td><td>eye-catching, impressive</td><td>unremarkable, ordinary</td><td>Attracting attention because it is unusual or very beautiful.</td><td class="ex">The picture has a striking contrast of light and shadow.</td></tr>
+            <tr><td>serene</td><td>adjective</td><td>—</td><td>calm, peaceful</td><td>chaotic, turbulent</td><td>Calm and peaceful.</td><td class="ex">The photograph shows a serene lake at dawn.</td></tr>
+            <tr><td>cluttered</td><td>adjective</td><td>—</td><td>messy, crowded</td><td>tidy, neat</td><td>Full of too many things, so it looks untidy.</td><td class="ex">The background of the image is cluttered with boxes.</td></tr>
+            <tr><td>dramatic</td><td>adjective</td><td>—</td><td>intense, theatrical</td><td>subdued, understated</td><td>Exciting and powerful, with a strong effect.</td><td class="ex">A dramatic sky fills the top half of the painting.</td></tr>
+            <tr><td>eerie</td><td>adjective</td><td>—</td><td>spooky, creepy</td><td>reassuring, comforting</td><td>Strange and slightly frightening.</td><td class="ex">The empty street looks eerie in the fog.</td></tr>
+            <tr><td>symmetrical</td><td>adjective</td><td>—</td><td>balanced, even</td><td>asymmetrical, uneven</td><td>Having two sides that are exactly the same.</td><td class="ex">The building has a symmetrical front.</td></tr>
+            <tr><td>abstract</td><td>adjective</td><td>—</td><td>conceptual, non-representational</td><td>realistic, concrete</td><td>Using shapes and colours instead of showing real things.</td><td class="ex">She prefers abstract paintings to portraits.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="vocab-block">
+        <h4>Emotions</h4>
+        <div class="scroll vocab"><table>
+          <thead><tr><th>Word</th><th>Type</th><th>Verb class</th><th>Synonym</th><th>Antonym</th><th>Meaning</th><th>Example sentence</th></tr></thead>
+          <tbody>
+            <tr><td>thrilled</td><td>adjective</td><td>—</td><td>delighted, overjoyed</td><td>disappointed, dismayed</td><td>Extremely pleased and excited.</td><td class="ex">I was thrilled to hear that I had passed.</td></tr>
+            <tr><td>anxious</td><td>adjective</td><td>—</td><td>worried, uneasy</td><td>calm, relaxed</td><td>Feeling worried or nervous about something uncertain.</td><td class="ex">She felt anxious before her interview.</td></tr>
+            <tr><td>furious</td><td>adjective</td><td>—</td><td>enraged, livid</td><td>calm, pleased</td><td>Extremely angry.</td><td class="ex">He was furious when he saw the damage.</td></tr>
+            <tr><td>devastated</td><td>adjective</td><td>—</td><td>heartbroken, shattered</td><td>delighted, overjoyed</td><td>Extremely shocked and upset.</td><td class="ex">They were devastated by the loss of their home.</td></tr>
+            <tr><td>content</td><td>adjective</td><td>—</td><td>satisfied, pleased</td><td>dissatisfied, discontented</td><td>Happy and satisfied with what you have.</td><td class="ex">He is content with a simple life.</td></tr>
+            <tr><td>relieved</td><td>adjective</td><td>—</td><td>reassured, comforted</td><td>anxious, worried</td><td>Feeling happy because something unpleasant has ended or did not happen.</td><td class="ex">I was relieved when the results arrived.</td></tr>
+            <tr><td>embarrassed</td><td>adjective</td><td>—</td><td>ashamed, awkward</td><td>confident, proud</td><td>Feeling shy, ashamed or uncomfortable.</td><td class="ex">She felt embarrassed when she forgot his name.</td></tr>
+            <tr><td>grateful</td><td>adjective</td><td>—</td><td>thankful, appreciative</td><td>ungrateful, resentful</td><td>Feeling thankful for something kind that someone did.</td><td class="ex">I am grateful for your help.</td></tr>
+            <tr><td>overwhelmed</td><td>adjective</td><td>—</td><td>swamped, overcome</td><td>unaffected, unfazed</td><td>Feeling that there is too much to cope with.</td><td class="ex">He felt overwhelmed by the amount of homework.</td></tr>
+            <tr><td>nostalgic</td><td>adjective</td><td>—</td><td>wistful, sentimental</td><td>unsentimental</td><td>Feeling happy and a little sad when thinking about the past.</td><td class="ex">Old songs make her feel nostalgic.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== UNIT 7 ===================== -->
+  <section class="unit" id="unit-7">
+    <div class="unit-head">
+      <span class="eyebrow">Unit 7</span>
+      <h2>Speculation and Deduction, Cleft Sentences</h2>
+      <ul>
+        <li><strong>Grammar:</strong> Speculation and Deduction · Cleft Sentences</li>
+        <li><strong>Vocabulary:</strong> Compound Adjectives · Nouns with Suffixes: Society and Relationships</li>
+      </ul>
+    </div>
+
+    <div class="part">
+      <h3>Grammar</h3>
+
+      <article class="topic">
+        <h4>Speculation and Deduction</h4>
+        <div class="field"><div class="label">Description</div><div class="body">
+          <p>Speculation and deduction show how sure we are about something. We use modal verbs such as <em>must, can't, may, might</em> and <em>could</em>. The verb we choose depends on the evidence we have.</p>
+        </div></div>
+        <div class="field"><div class="label">Usage and function</div><div class="body">
+          <p><strong>Speaking.</strong> We guess about what is happening or what happened, and react to clues: <em>That must be Tom's car. He can't be home yet.</em></p>
+          <p><strong>Writing.</strong> Cautious language is common in essays, reports and analysis: <em>This might suggest that prices will rise.</em> It is also used in detective stories, where characters work out what happened from clues.</p>
+        </div></div>
+        <div class="field"><div class="label">Types</div><div class="body">
+          <ul>
+            <li><strong>Certain it is true:</strong> <em>must</em></li>
+            <li><strong>Certain it is not true:</strong> <em>can't, couldn't</em></li>
+            <li><strong>Possible:</strong> <em>may, might, could</em></li>
+            <li><strong>Possibly not true:</strong> <em>may not, might not</em></li>
+            <li><strong>Other expressions:</strong> <em>be bound to, be likely to, there is a good chance that, seem to, appear to</em></li>
+          </ul>
+        </div></div>
+        <div class="field"><div class="label">Forms</div><div class="body">
+          <div class="scroll"><table>
+            <thead><tr><th>Certainty</th><th>Present or future</th><th>Past</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Almost sure it is true</td><td><span class="formula">must + V1</span><br><span class="formula">must be + V-ing</span></td><td><span class="formula">must have + V3</span></td><td>She <mark>must be</mark> at school. He <mark>must have missed</mark> the bus.</td></tr>
+              <tr><td>Almost sure it is not true</td><td><span class="formula">can't / couldn't + V1</span></td><td><span class="formula">can't / couldn't have + V3</span></td><td>That <mark>can't be</mark> true. They <mark>can't have left</mark> already.</td></tr>
+              <tr><td>Possible</td><td><span class="formula">may / might / could + V1</span></td><td><span class="formula">may / might / could have + V3</span></td><td>It <mark>might rain</mark> tonight. She <mark>could have forgotten</mark>.</td></tr>
+              <tr><td>Possibly not true</td><td><span class="formula">may not / might not + V1</span></td><td><span class="formula">may not / might not have + V3</span></td><td>He <mark>might not know</mark>. We <mark>may not have arrived</mark> yet.</td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout">
+            <p><strong>Negative deduction.</strong> Use <em>can't</em>, not <em>mustn't</em>, when you are sure something is not true: <em>He can't be at home. His car is not here.</em></p>
+            <p><strong>Positive possibility.</strong> Do not use <em>can</em> to say something is possible. Use <em>could, may</em> or <em>might</em>.</p>
+            <p><strong>Actions in progress.</strong> Use the continuous form: <em>He must be working now. She might have been sleeping.</em></p>
+          </div>
+        </div></div>
+        <div class="field"><div class="label">Examples</div><div class="body">
+          <ul class="ex">
+            <li>The lights are on, so they <mark>must be</mark> at home.</li>
+            <li>She <mark>can't be</mark> the thief. She was abroad at the time.</li>
+            <li>The phone is ringing. It <mark>could be</mark> my mother.</li>
+            <li>He looks very tired. He <mark>must have been working</mark> all night.</li>
+            <li>I <mark>might not</mark> go to the party if it rains.</li>
+            <li>They <mark>can't have heard</mark> the news, or they would have called.</li>
+            <li>The results <mark>are bound to</mark> be good. She studied very hard.</li>
+          </ul>
+        </div></div>
+      </article>
+
+      <article class="topic">
+        <h4>Cleft Sentences</h4>
+        <div class="field"><div class="label">Description</div><div class="body">
+          <p>A cleft sentence splits one idea into two clauses so that one part of the message is emphasised. Most cleft sentences use <em>it</em> or a <em>wh-</em> word with a form of <em>be</em>.</p>
+        </div></div>
+        <div class="field"><div class="label">Usage and function</div><div class="body">
+          <p><strong>Speaking.</strong> We use cleft sentences, usually with strong stress, to emphasise, correct or contrast information: <em>It was Tom who broke the window, not Sam.</em> <em>What I really need is a holiday.</em></p>
+          <p><strong>Writing.</strong> They control which information comes first and add emphasis in essays and speeches. Too many cleft sentences make a text sound heavy, so use them selectively.</p>
+        </div></div>
+        <div class="field"><div class="label">Types</div><div class="body">
+          <ul>
+            <li><strong>It-cleft:</strong> <em>It</em> + <em>be</em> + focused information + <em>that / who / when / where</em> + clause.</li>
+            <li><strong>Wh-cleft (pseudo-cleft):</strong> <em>What / All / The thing / The reason / The place</em> + clause + <em>be</em> + focused information.</li>
+            <li><strong>Reversed wh-cleft:</strong> focused information + <em>be</em> + <em>what</em> clause.</li>
+          </ul>
+        </div></div>
+        <div class="field"><div class="label">Forms</div><div class="body">
+          <div class="scroll"><table>
+            <thead><tr><th>Type</th><th>Structure</th><th>Cleft sentence</th><th>Basic sentence</th></tr></thead>
+            <tbody>
+              <tr><td>It-cleft (subject)</td><td><span class="formula">It + was/is + subject + who/that + verb</span></td><td><mark>It was my sister who</mark> called me.</td><td>My sister called me.</td></tr>
+              <tr><td>It-cleft (object)</td><td><span class="formula">It + was + object + that + S + V</span></td><td><mark>It was the film that</mark> I enjoyed most.</td><td>I enjoyed the film most.</td></tr>
+              <tr><td>It-cleft (time or place)</td><td><span class="formula">It + was + adverbial + that + clause</span></td><td><mark>It was in 2020 that</mark> we moved here.</td><td>We moved here in 2020.</td></tr>
+              <tr><td>Wh-cleft</td><td><span class="formula">What + S + V + be + focus</span></td><td><mark>What I need is</mark> a holiday.</td><td>I need a holiday.</td></tr>
+              <tr><td>All-cleft</td><td><span class="formula">All + S + V + be + focus</span></td><td><mark>All I want is</mark> some peace.</td><td>I only want some peace.</td></tr>
+              <tr><td>Wh-cleft with an action</td><td><span class="formula">What + S + did + was + (to) + V1</span></td><td><mark>What she did was</mark> call the police.</td><td>She called the police.</td></tr>
+              <tr><td>Reason or place</td><td><span class="formula">The reason why / The place where + clause + be + focus</span></td><td><mark>The reason why I left was</mark> the noise.</td><td>I left because of the noise.</td></tr>
+              <tr><td>Reversed wh-cleft</td><td><span class="formula">Focus + be + what + clause</span></td><td>A holiday <mark>is what I need</mark>.</td><td>I need a holiday.</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+        <div class="field"><div class="label">Examples</div><div class="body">
+          <ul class="ex">
+            <li><mark>It wasn't John who</mark> ate the cake. <mark>It was Emma.</mark></li>
+            <li><mark>It was only after the meeting that</mark> I understood the problem.</li>
+            <li><mark>What surprised me was</mark> how quickly she answered.</li>
+            <li><mark>The thing that annoys me is</mark> the lack of time.</li>
+            <li><mark>The place where we first met was</mark> a small library.</li>
+            <li>Honesty <mark>is what</mark> every employer wants.</li>
+          </ul>
+        </div></div>
+      </article>
+    </div>
+
+    <div class="part">
+      <h3>Vocabulary</h3>
+
+      <div class="vocab-block">
+        <h4>Compound Adjectives</h4>
+        <div class="scroll vocab"><table>
+          <thead><tr><th>Word</th><th>Type</th><th>Verb class</th><th>Synonym</th><th>Antonym</th><th>Meaning</th><th>Example sentence</th></tr></thead>
+          <tbody>
+            <tr><td>well-known</td><td>compound adjective (adverb + past participle)</td><td>—</td><td>famous, renowned</td><td>unknown, obscure</td><td>Known by many people.</td><td class="ex">She is a well-known journalist.</td></tr>
+            <tr><td>open-minded</td><td>compound adjective (adjective + noun-ed)</td><td>—</td><td>tolerant, receptive</td><td>narrow-minded, intolerant</td><td>Willing to consider new ideas and opinions.</td><td class="ex">A good leader is open-minded and listens to others.</td></tr>
+            <tr><td>hard-working</td><td>compound adjective (adverb + present participle)</td><td>—</td><td>diligent, industrious</td><td>lazy, idle</td><td>Putting a lot of effort into work.</td><td class="ex">He is a hard-working student who studies every night.</td></tr>
+            <tr><td>old-fashioned</td><td>compound adjective (adjective + past participle)</td><td>—</td><td>outdated, traditional</td><td>modern, up-to-date</td><td>Not modern; belonging to an earlier time.</td><td class="ex">My grandfather has old-fashioned ideas about school.</td></tr>
+            <tr><td>easy-going</td><td>compound adjective (adjective + present participle)</td><td>—</td><td>relaxed, laid-back</td><td>strict, uptight</td><td>Relaxed and not easily worried or upset.</td><td class="ex">Our teacher is easy-going about small mistakes.</td></tr>
+            <tr><td>short-sighted</td><td>compound adjective (adjective + noun-ed)</td><td>—</td><td>unwise, thoughtless</td><td>far-sighted, wise</td><td>Unable to see far; not thinking about what may happen in the future.</td><td class="ex">Cutting the education budget is a short-sighted decision.</td></tr>
+            <tr><td>self-confident</td><td>compound adjective (noun + adjective)</td><td>—</td><td>assured, self-assured</td><td>insecure, timid</td><td>Believing in your own abilities.</td><td class="ex">She gave a self-confident speech.</td></tr>
+            <tr><td>kind-hearted</td><td>compound adjective (adjective + noun-ed)</td><td>—</td><td>caring, generous</td><td>cruel, unkind</td><td>Having a kind and generous nature.</td><td class="ex">The kind-hearted man gave his coat to a stranger.</td></tr>
+            <tr><td>low-paid</td><td>compound adjective (adjective + past participle)</td><td>—</td><td>underpaid, badly paid</td><td>well-paid, high-paying</td><td>Receiving little money for work.</td><td class="ex">Many low-paid workers need a second job.</td></tr>
+            <tr><td>time-consuming</td><td>compound adjective (noun + present participle)</td><td>—</td><td>lengthy, laborious</td><td>quick, fast</td><td>Taking a lot of time.</td><td class="ex">Writing a research report is time-consuming.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="vocab-block">
+        <h4>Nouns with Suffixes: Society and Relationships</h4>
+        <div class="scroll vocab"><table>
+          <thead><tr><th>Word</th><th>Type</th><th>Verb class</th><th>Synonym</th><th>Antonym</th><th>Meaning</th><th>Example sentence</th></tr></thead>
+          <tbody>
+            <tr><td>friendship</td><td>noun (suffix -ship)</td><td>—</td><td>companionship, bond</td><td>enmity, hostility</td><td>The relationship between friends.</td><td class="ex">Their friendship has lasted for fifty years.</td></tr>
+            <tr><td>citizenship</td><td>noun (suffix -ship)</td><td>—</td><td>nationality</td><td>statelessness</td><td>The legal status of being a member of a country.</td><td class="ex">He applied for Indonesian citizenship.</td></tr>
+            <tr><td>childhood</td><td>noun (suffix -hood)</td><td>—</td><td>youth, early years</td><td>adulthood</td><td>The period of life when you are a child.</td><td class="ex">She had a happy childhood in a small village.</td></tr>
+            <tr><td>kindness</td><td>noun (suffix -ness)</td><td>—</td><td>compassion, generosity</td><td>cruelty, unkindness</td><td>The quality of being friendly and caring.</td><td class="ex">Thank you for your kindness.</td></tr>
+            <tr><td>agreement</td><td>noun (suffix -ment)</td><td>—</td><td>accord, consensus</td><td>disagreement, conflict</td><td>A shared decision or arrangement between people.</td><td class="ex">The two countries signed a trade agreement.</td></tr>
+            <tr><td>cooperation</td><td>noun (suffix -ation)</td><td>—</td><td>collaboration, teamwork</td><td>competition, rivalry</td><td>Working together to achieve something.</td><td class="ex">The project succeeded because of close cooperation.</td></tr>
+            <tr><td>tolerance</td><td>noun (suffix -ance)</td><td>—</td><td>acceptance, open-mindedness</td><td>intolerance, prejudice</td><td>Willingness to accept different opinions and behaviour.</td><td class="ex">A diverse society needs tolerance.</td></tr>
+            <tr><td>equality</td><td>noun (suffix -ity)</td><td>—</td><td>fairness, parity</td><td>inequality, discrimination</td><td>The state of having the same rights and opportunities.</td><td class="ex">The law promotes equality between men and women.</td></tr>
+            <tr><td>loyalty</td><td>noun (suffix -ty)</td><td>—</td><td>faithfulness, devotion</td><td>betrayal, disloyalty</td><td>Strong support for a person or group.</td><td class="ex">The dog showed great loyalty to its owner.</td></tr>
+            <tr><td>responsibility</td><td>noun (suffix -ity)</td><td>—</td><td>duty, obligation</td><td>irresponsibility</td><td>A duty to deal with something or to take care of someone.</td><td class="ex">Parents have a responsibility to protect their children.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</body></html>
